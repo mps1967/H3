@@ -1,4 +1,5 @@
-﻿using System;
+﻿using H3.Abstract;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,6 +9,7 @@ namespace H3.Util
 {
     public class FirePokemon: Pokemon
     {
-        public FirePokemon(string name, int level, List<Attack> attacks) :base(name, level, Abstract.ElementType.FIRE, attacks) { }
+        public FirePokemon(int level, IList<IAttack> attacks, string name="FirePokemon")
+            :base(name, level, Abstract.ElementType.FIRE, attacks.AsReadOnly()) { }
     }
 }

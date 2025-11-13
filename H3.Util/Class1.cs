@@ -6,36 +6,37 @@ using System.Text;
 using System.Threading.Tasks;
 namespace H3.Util
 {
-    public class Class1 : Interface1
+    public class Base1 : Interface1
     {
         private int m_ = 0;
-        public Class1()
+        public Base1()
         {
-            Console.WriteLine("Class1 constructor");
+            Console.WriteLine("Base1 constructor");
             ++m_;
             InterfaceMethod();
             ++m_;
-            Console.WriteLine("Class1", m_);
+            Console.WriteLine($"Base1 { m_}");
         }
         public virtual void  InterfaceMethod()
         {
-            Console.WriteLine("Class1.InterfaceMethod");
+            Console.WriteLine("Base1.InterfaceMethod");
             ++m_;
         }
     }
-    public class Class2 : Class1
+    public class  Derived1: Base1
     {
         private int mm_ = 0;
-        public Class2() : base()
+        public Derived1() : base()
         {
             ++mm_;
-            Console.WriteLine("Class2 constructor");
+            Console.WriteLine("Derived1 constructor");
             InterfaceMethod();
-            Console.WriteLine("Class2", mm_);
+            ++mm_;
+            Console.WriteLine($"Derived1 {mm_}");
         }
         public override void InterfaceMethod()
         {
-            Console.WriteLine("Class2.InterfaceMethod");
+            Console.WriteLine("Derived1.InterfaceMethod");
             ++mm_;
         }
     }

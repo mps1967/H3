@@ -8,7 +8,7 @@ namespace H3.Util
         {
             Name = name;
             Type = type;
-            if (base_power < 0) throw new ArgumentOutOfRangeException(nameof(base_power));
+            ArgumentOutOfRangeException.ThrowIfNegative(base_power);
             BasePower = base_power;
         }
         public String Name { get; private set; }
@@ -17,7 +17,7 @@ namespace H3.Util
 
         public void Use(int level)
         {
-            if (level < 0) throw new ArgumentOutOfRangeException(nameof(level));
+            ArgumentOutOfRangeException.ThrowIfNegative(level);
             int power = BasePower + level;
             string type = Type.ToString();
             Console.WriteLine($"{Name}({type}) hit with a power of {power}");
@@ -25,9 +25,9 @@ namespace H3.Util
 
         public string MenuEntry(int num, int level)
         {
-            if (level < 0) throw new ArgumentOutOfRangeException(nameof(level));
+            ArgumentOutOfRangeException.ThrowIfNegative(level);
             int power = BasePower + level;
-            if (num < 1) throw new ArgumentOutOfRangeException(nameof(num));
+            ArgumentOutOfRangeException.ThrowIfLessThan(num, 1);
             string type = Type.ToString();
             return $"{num}. {Name}_{type}_{power}";
         }

@@ -8,11 +8,11 @@ namespace H3.Abstract
 {
     public interface IPokemonBehavior
     {
-        void Attack(ref IPokemonBody body);
-        void RandomAttack(ref IPokemonBody body);
-        void RaiseLevel(ref IPokemonBody body);
+        void Attack(IPokemonBody body);
+        void RandomAttack(IPokemonBody body);
+        IPokemonBody RaiseLevel(IPokemonBody body);
 
         // does nothing if evolving is not supported.
-        void Evolve(ref IPokemonBody body);
+        IPokemonBody Evolve(IPokemonBody body);
     }
 }

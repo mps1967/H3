@@ -9,12 +9,15 @@ namespace H3.Abstract
     public interface IPokemonBody
     {
         string GetName();
-        void SetName(string name);
         int GetLevel();
-        void SetLevel(int level);
         ElementType GetElementType();
-        void SetElementType(ElementType elementType);
         IList<IAttack> GetAttackList();
-        void SetAttackList(IList<IAttack> attackList);
+     
+        // ChangeXXX methods throw if the change would be invalid.
+
+        IPokemonBody ChangeName(string name);
+        IPokemonBody ChangeLevel(int level);
+        IPokemonBody ChangeElementType(ElementType type);
+        bool CanEvolve();
     }
 }

@@ -14,89 +14,46 @@ namespace H3.Util
     // The pokemon body only has data validation functionality.
     // the pokemon behavior interface takes the body as argument in all methods which correspond to the pokemon methods.
     // the behavior classes will be internal to H3.Util, the pokemon classes will be public.
-    public class Pokemon
+    public class Pokemon : IPokemon
     {
-        public Pokemon(string name, int level, ElementType type, List<Attack> attacks)
+        protected IPokemonBody body_;
+        protected IPokemonBehavior behavior_;
+        public Pokemon(string name, int level, ElementType element_type, IList<IAttack> attacks) 
         {
-            if (name.Length < 2 || name.Length > 15) throw new ArgumentOutOfRangeException(nameof(name));
-            if (level < 1) throw new ArgumentOutOfRangeException(nameof(level));
-            if (attacks.Count < 1) throw new ArgumentOutOfRangeException(nameof(attacks));  // Attack() requirement.
-            name_ = name;
-            level_  = level;
-            type_ = type;
-            Attacks = attacks;
-            seed_ = (int)DateTime.Now.Ticks;
-            random_ = new Random(seed_);
+            body_ = new PokemonBody(name, level, element_type, attacks);
+            behavior_ = new PokemonBehavior();
         }
-        private string name_;
-        private int level_;
-        private ElementType type_;
-
-        //virtual GetXXX methods covering evolved pokemons.
-        virtual public string GetName() { return name_; }
-        virtual public int GetLevel() { return level_; }
-        virtual public ElementType GetElementType() { return type_; }
-        public string Name {  get { return GetName(); } }
-        public int Level { get { return GetLevel(); } }
-        public ElementType Type { get => GetElementType(); }
-        public List<Attack> Attacks { get; private set; }
-        private int seed_;
-        private Random random_;
-
-        private string AttackMenuEntry(int i, Attack a)
+        public void Attack()
         {
-            int power = a.BasePower + Level;
-            return $"{i}. {a.Name}_{a.Type.ToString()}_{power}";
+            behavior_.Attack(body_);
         }
 
-        private int AttackIndex()
+        public void RaiseLevel()
         {
-            int i = 0;
-            foreach (Attack a in Attacks)
-            {
-                ++i;
-                Console.WriteLine(AttackMenuEntry(i, a));
-            }
-            Console.Write("Attack number:");
-            string? choice = Console.ReadLine();
-            if (choice == null)
-            {
-                Console.WriteLine("empty input!");
-                return -1;
-            }
-            choice = choice.Trim();
-            int ret = int.Parse(choice);
-            if (ret < 0 || ret >= Attacks.Count) {
-                Console.WriteLine("bad input!");
-                return -1;
-            }
-            return ret;
+            string old = PokemonBody.whoami(body_);
+            body_ = behavior_.RaiseLevel(body_);
+            string now = PokemonBody.whoami(body_);
+            Console.WriteLine($"{old}-->{now}");
         }
 
-        virtual public void Attack()
+        public void RandomAttack()
         {
-            for (int i = 0; i < 10; ++i)
-            {
-                int choice = AttackIndex();
-                if (choice < 0) continue;
-                Attacks[choice].Use(Level);
-            }
-            Console.WriteLine("too many invalid tries!");  // no exception, stay in the program.
-            return;
+            behavior_.RandomAttack(body_);
         }
-
-        virtual public void RaiseLevel()
+        public string Name 
         {
-            level_ += 1;
-            Console.WriteLine($"{Name} has now level {Level}");
+            get => body_.GetName();
+            set { body_ = body_.ChangeName(value); }
         }
-
-        virtual public void RandomAttack()
+        public int Level
         {
-            Debug.Assert(Attacks.Count > 0);
-            int n = random_.Next(Attacks.Count);
-            var a = Attacks[n];
-            a.Use(Level);
+            get => body_.GetLevel();
+            set {  body_ = body_.ChangeLevel(value); }
+        }
+        public ElementType Type
+        {
+            get => body_.GetElementType();
+            set { body_ = body_.ChangeElementType(value); }
         }
     }
 }
